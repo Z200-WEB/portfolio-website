@@ -19,7 +19,7 @@ h3{font-size:clamp(21px,2vw,27px);line-height:1.4;font-weight:700}
 .btn.f,button[aria-pressed=true]{background:var(--w);color:var(--b);border-color:var(--w)}.btn.f:hover{background:var(--a);border-color:var(--a)}
 :focus-visible{outline:2px solid var(--a);outline-offset:4px}
 .row{display:flex;flex-wrap:wrap;gap:12px}
-nav{position:fixed;inset:0 0 auto;z-index:20;background:linear-gradient(#050607e6,#05060700)}
+nav{position:fixed;inset:0 0 auto;z-index:20;transition:background .25s}nav.on{background:#050607f2}
 nav .in{display:flex;align-items:center;gap:28px;height:76px}
 nav a{text-decoration:none;font-weight:500;padding:10px 0}nav a:hover{color:var(--a)}nav .me{margin-right:auto;font-weight:700}
 #lang{min-height:40px;padding:6px 16px;font-size:14px}
@@ -128,6 +128,7 @@ chat()}
 $('dots').innerHTML='<b></b>'.repeat(14);
 $('lang').onclick=()=>{en=!en;draw()};$('bf').onclick=()=>{after=false;chat()};$('af').onclick=()=>{after=true;chat()};
 draw();
+const nv=document.querySelector('nav'),ns=()=>nv.classList.toggle('on',scrollY>innerHeight*.45);addEventListener('scroll',ns,{passive:true});ns();
 const sh=$('show'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;if(!calm)sh.onpointermove=e=>{const r=sh.getBoundingClientRect();sh.style.setProperty('--x',((e.clientX-r.left)/r.width-.5)*2);sh.style.setProperty('--v',((e.clientY-r.top)/r.height-.5)*2)};
 const cv=$('cv'),gl=cv.getContext('webgl',{antialias:false});if(gl){
 const V='attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}',F=`precision mediump float;uniform vec2 r,m;uniform float t;
